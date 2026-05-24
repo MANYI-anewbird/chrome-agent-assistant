@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chrome Agent Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <button id="settingsButton" class="settings-float settings-button" type="button" aria-label="Open settings">
+        <span aria-hidden="true">⚙</span>
+        <span>Settings</span>
+      </button>
+
+      <section class="hero-search" aria-label="Assistant search">
+        <p class="eyebrow">Chrome Agent Assistant</p>
+        <h1>What do you want to do?</h1>
+
+        <section class="composer" aria-label="Assistant prompt">
+          <form id="intentForm">
+            <div class="search-row">
+              <textarea id="intentInput" rows="1" placeholder="Ask anything or tell me what to do"></textarea>
+              <button id="runButton" class="primary-button" type="submit" aria-label="Submit">→</button>
+            </div>
+            <div class="composer-actions">
+              <div class="mode-tabs" role="tablist" aria-label="Task type">
+                <button class="mode-tab active" data-mode="auto" type="button">Agent</button>
+                <button class="mode-tab" data-mode="answer" type="button">Ask</button>
+                <button class="mode-tab google-tab" data-mode="google" type="button">Google</button>
+              </div>
+            </div>
+          </form>
+        </section>
+        <p id="modeHint" class="mode-hint">Agent routes tasks to answers, docs, email, or search.</p>
+      </section>
+
+      <section id="statusPanel" class="status-panel hidden" aria-live="polite"></section>
+
+      <section id="emailPicker" class="email-picker hidden" aria-label="Unread emails">
+        <div class="section-heading">
+          <h2>Unread emails</h2>
+          <button id="refreshEmailsButton" class="secondary-button" type="button">Refresh</button>
+        </div>
+        <div id="emailList" class="email-list"></div>
+      </section>
+
+      <section id="historyPanel" class="history-panel hidden" aria-label="Conversation">
+        <div class="history-heading">
+          <h2>Conversation</h2>
+          <button id="clearHistoryButton" class="secondary-button" type="button">Clear chat</button>
+        </div>
+        <div id="historyList" class="history-list" hidden></div>
+      </section>
+
+      <section id="resultPanel" class="result-panel hidden" aria-label="Result"></section>
+
+      <section class="suggestions" aria-label="Example prompts">
+        <button type="button" data-prompt="What is Model Context Protocol?">Ask about MCP</button>
+        <button type="button" data-prompt="Research Anthropic and write a structured report in a new Google Doc.">Create report</button>
+        <button type="button" data-prompt="Show my unread emails and help me draft a reply.">Draft email</button>
+      </section>
+    </main>
+    <script src="newtab.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chrome Agent Assistant Settings</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="settings-body">
+    <main class="settings-shell">
+      <header class="settings-header">
+        <div>
+          <p class="eyebrow">Settings</p>
+          <h1>Connect your assistant</h1>
+        </div>
+        <button id="backToChatButton" class="secondary-button" type="button">Back to Chat</button>
+      </header>
+
+      <form id="settingsForm" class="settings-form">
+        <label for="apiKeyInput">OpenAI API key</label>
+        <input id="apiKeyInput" name="apiKey" type="password" autocomplete="off" placeholder="sk-...">
+        <p class="field-note">Stored locally in Chrome sync storage for this extension.</p>
+
+        <label for="modelInput">OpenAI model</label>
+        <input id="modelInput" name="model" type="text" value="gpt-4.1-mini">
+        <p class="field-note">Use a Responses API compatible model available to your API key.</p>
+
+        <div class="settings-actions">
+          <button class="primary-button" type="submit">Save</button>
+          <button id="connectGoogleButton" class="secondary-button" type="button">Connect Google</button>
+        </div>
+      </form>
+
+      <section id="settingsStatus" class="status-panel hidden" aria-live="polite"></section>
+    </main>
+    <script src="settings.js" type="module"></script>
+  </body>
+</html>
